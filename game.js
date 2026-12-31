@@ -70,8 +70,8 @@
 
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    viewW = window.innerWidth;
-    viewH = window.innerHeight;
+    viewW = canvas.clientWidth || window.innerWidth || 1280;
+    viewH = canvas.clientHeight || window.innerHeight || 720;
     canvas.width = Math.floor(viewW * dpr);
     canvas.height = Math.floor(viewH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -692,7 +692,9 @@
   }
 
   if (THUMB_MODE) {
+    resize();
     setupThumb();
+    window.addEventListener("load", function () { resize(); render(performance.now()); });
   } else {
     player = { x: 105, y: AH * 0.5, r: 18, angle: 0, hp: 3, cooldown: 0, invuln: 0, dashTime: 0, dashCd: 0 };
     walls = ARENAS[0].slice();
