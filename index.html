@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ricochet Tank</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./sandbox-shim.js"></script>
+  <script defer src="./ads.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="hud">
+      <div class="hud-group">
+        <div class="pill"><span class="lbl">WAVE</span><strong id="waveVal">1</strong></div>
+        <div class="pill"><span class="lbl">SCORE</span><strong id="scoreVal">0</strong></div>
+        <div class="pill"><span class="lbl">BEST</span><strong id="bestVal">0</strong></div>
+      </div>
+      <div class="hud-group">
+        <div class="pill hp-pill"><span class="lbl">HULL</span><strong id="hpVal">♥♥♥</strong></div>
+        <button id="muteBtn" class="btn-icon" type="button">SFX ON</button>
+      </div>
+    </div>
+
+    <div id="touchControls" class="hidden">
+      <div id="stickZone" class="stick-zone">
+        <div id="stickKnob" class="stick-knob"></div>
+      </div>
+      <div class="touch-actions">
+        <button id="dashTouchBtn" class="touch-btn sec" type="button">DASH</button>
+        <button id="fireTouchBtn" class="touch-btn pri" type="button">FIRE</button>
+      </div>
+    </div>
+
+    <div id="startOverlay" class="overlay">
+      <div class="card">
+        <div class="eyebrow">TACTICAL NEON ARENA</div>
+        <h1>RICOCHET TANK</h1>
+        <p class="sub">Bank plasma shells off arena walls to flank enemy tanks. Clear 12 tactical sectors and survive endless waves.</p>
+        <div class="hint">WASD / Arrows Move · Mouse Aim &amp; Fire · Shift Dash</div>
+        <button id="playBtn" class="btn-pri" type="button">DEPLOY TANK</button>
+      </div>
+    </div>
+
+    <div id="overOverlay" class="overlay hidden">
+      <div class="card">
+        <div class="eyebrow">HULL BREACHED</div>
+        <h2>MISSION ENDED</h2>
+        <div class="stats-row">
+          <div class="sbox"><span class="lbl">WAVE</span><strong id="fWave">1</strong></div>
+          <div class="sbox"><span class="lbl">SCORE</span><strong id="fScore">0</strong></div>
+          <div class="sbox"><span class="lbl">BEST</span><strong id="fBest">0</strong></div>
+        </div>
+        <div class="btn-row">
+          <button id="reviveBtn" class="btn-sec" type="button">REPAIR (AD)</button>
+          <button id="retryBtn" class="btn-pri" type="button">REDEPLOY</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
